@@ -12,6 +12,7 @@ local LANGUAGES = {
   "lua",
   "python",
   "rust",
+  "go",
   "java",
   "dart",
   "shell",

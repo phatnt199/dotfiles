@@ -11,3 +11,7 @@ fi
 
 # Compilation flags
 export ARCHFLAGS="-arch x86_64"
+
+# Keep as much history on disk as in memory (oh-my-zsh saves only 10000 lines).
+HISTSIZE=50000
+SAVEHIST=50000

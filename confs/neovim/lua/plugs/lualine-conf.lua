@@ -32,7 +32,7 @@ local mod = {
       lualine_c = {
         {
           "diagnostics",
-          sources = { "nvim_lsp" },
+          sources = { "nvim_diagnostic" }, -- every source: LSP and bun lint
           sections = { "error", "warn", "info", "hint" },
           symbols = { error = "E:", warn = "W:", info = "I:", hint = "H:" },
           colored = true,

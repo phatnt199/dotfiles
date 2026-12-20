@@ -1,6 +1,7 @@
 -- Which formatter handles which filetype is declared per language in lua/langs/. Web and data files
 -- (js/ts, json, css, html, markdown, yaml, ...) all go to `bun fmt`, defined below, with the project's
--- own config as found by utilities/bun-config.lua. LSP formatting is never used (see ConformFormat).
+-- own config as found by utilities/bun-config.lua. LSP formatting is off unless a
+-- language file asks for it (Java).
 local bun_config = require("utilities.bun-config")
 
 local mod = {
@@ -11,7 +12,18 @@ local mod = {
 
     conform.setup({
       formatters_by_ft = require("langs").formatters_by_ft,
+      default_format_opts = { lsp_format = "never" },
       formatters = {
+        stylua = {
+          -- stylua indents with tabs by default; without a project config, follow the buffer instead.
+          prepend_args = function(_, ctx)
+            local configs = { "stylua.toml", ".stylua.toml", ".editorconfig" }
+            if vim.fs.root(ctx.filename, configs) or not vim.bo[ctx.buf].expandtab then
+              return {}
+            end
+            return { "--indent-type", "Spaces", "--indent-width", tostring(ctx.shiftwidth) }
+          end,
+        },
         bun_fmt = {
           command = "bun",
           args = function(_, ctx)
@@ -37,7 +49,7 @@ local mod = {
         }
       end
 
-      conform.format({ async = true, lsp_format = "never", range = range })
+      conform.format({ async = true, range = range })
     end, { range = true })
   end,
 }

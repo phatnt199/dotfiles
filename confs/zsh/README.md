@@ -58,8 +58,8 @@ self-contained.
 Rust (`cargo`), Node via **nvm** (fast `PATH` resolution + lazy-loaded CLI),
 **Bun** (`~/.bun`), **Java** (auto-detected OpenJDK + `jdtls` language server),
 **Android** SDK (emulator, platform-tools, cmdline-tools), **Go**, **Flutter**,
-**Lua** (+ lua-language-server), **protoc**, **pg_format**, **kubectl**, and
-**git-delta**.
+**Lua** (+ lua-language-server), **protoc**, **pg_format**, **kubectl**,
+**git-delta**, **stylua**, **shfmt**, **taplo**, and **superfile** (`spf`).
 
 Most are rooted at `$WORKSPACE_ENV/<tool>`, so reproducing the environment means
 placing the corresponding runtime there. `JAVA_HOME` automatically resolves to

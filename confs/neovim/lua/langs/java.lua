@@ -196,5 +196,9 @@ return {
       end,
     },
   },
+  -- jdtls is the formatter: its `format` settings above hold the Google style.
+  formatters = {
+    java = { lsp_format = "prefer" },
+  },
   parsers = { "java" },
 }

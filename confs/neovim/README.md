@@ -97,12 +97,12 @@ available mappings via **which-key**. Highlights:
 - **ripgrep** (Telescope live grep) — https://github.com/BurntSushi/ripgrep
 - A **clipboard tool** — `wl-clipboard` (Wayland) or `xclip`/`xsel` (X11)
 - **Language servers** (install whichever languages you use):
-  `ts_ls`, `lua_ls`, `pyright`, `bashls`, `sqlls`, `yamlls`, `dartls`,
-  `rust_analyzer`, `jdtls` (Java — see [`JAVA_SETUP.md`](JAVA_SETUP.md))
-- **Formatters** (conform.nvim): `stylua`, `ruff`, `shfmt`, `pg_format`, `taplo`, `rustfmt`, `dart`.
+  `ts_ls`, `lua_ls`, `bashls`, `sqlls`, `yamlls`, `dartls`,
+  `rust_analyzer`, `gopls`, `jdtls` (Java — see [`JAVA_SETUP.md`](JAVA_SETUP.md))
+- **Formatters** (conform.nvim): `stylua`, `shfmt`, `pg_format`, `taplo`, `rustfmt`, `gofmt`, `dart`.
   JS/TS, JSON, CSS/SCSS/Less, HTML, Vue, Svelte, Markdown/MDX and YAML are all formatted by
   [`bun fmt`](https://bun.com/docs/format) (Bun ≥ 1.5), using the project's own config.
-  No prettier, no LSP formatting.
+  No prettier. LSP formatting is used for Java only (jdtls).
 - **Linter**: [`bun lint`](https://bun.com/docs/lint) for JS/TS, Vue, Svelte and Astro, run on the buffer text
   by `lua/utilities/bun-lint.lua`. It stays quiet in a project without a lint config.
 - **Config lookup** (`lua/utilities/bun-config.lua`): the nearest folder with a config wins. In one folder the

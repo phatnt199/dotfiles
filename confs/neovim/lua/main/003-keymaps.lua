@@ -56,7 +56,7 @@ local keymaps = {
   { mode = "n", shortcut = "<leader>ff",  fn = ":Telescope live_grep<CR>",                                        desc = "Live grep" },
   { mode = "n", shortcut = "<leader>fs",  fn = ":Telescope lsp_document_symbols<CR>",                             desc = "Document symbols" },
   { mode = "n", shortcut = "<leader>gc",  fn = ":Telescope git_commits<CR>",                                      desc = "Git commits" },
-  { mode = "n", shortcut = "<leader>gst", fn = ":Telescope git_status<CR>",                                       desc = "Git status" },
+  { mode = "n", shortcut = "<leader>gt",  fn = ":Telescope git_status<CR>",                                       desc = "Git status" },
   { mode = "n", shortcut = "<leader>gbr", fn = ":Telescope git_branches<CR>",                                     desc = "Git branches" },
 
   ----------------------------------------------------------------------------------------                        
