@@ -16,6 +16,17 @@ echo "Base folder: $BASE_FOLDER"
 echo "Configuring ZSH..."
 link "$BASE_FOLDER/confs/zsh/.zshrc" "$HOME/.zshrc"
 
+# Plugins that oh-my-zsh does not ship. Never fatal: the shell works without them.
+if [ -d "$HOME/.oh-my-zsh" ]; then
+  for plugin in zsh-autosuggestions zsh-syntax-highlighting; do
+    dest="$HOME/.oh-my-zsh/custom/plugins/$plugin"
+    [ -d "$dest" ] || git clone --depth 1 "https://github.com/zsh-users/$plugin" "$dest" || \
+      echo "  (could not download $plugin — re-run this script later)"
+  done
+else
+  echo "  oh-my-zsh is not installed — skipping its plugins."
+fi
+
 echo "Configuring TMUX..."
 link "$BASE_FOLDER/confs/tmux/.tmux.conf" "$HOME/.tmux.conf"
 

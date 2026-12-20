@@ -53,10 +53,14 @@ HIST_STAMPS="yyyy-mm-dd"
 # Would you like to use another custom folder than $ZSH/custom?
 # ZSH_CUSTOM=/path/to/new-custom-folder
 
+# The last two are cloned into $ZSH_CUSTOM/plugins by scripts/configure.sh. Syntax highlighting must
+# stay last: it wraps the widgets the others define.
 plugins=(
   fzf
   git
   dotenv
+  zsh-autosuggestions
+  zsh-syntax-highlighting
 )
 
 source $ZSH/oh-my-zsh.sh

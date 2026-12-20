@@ -26,7 +26,8 @@ the `PATH` order). Files may use the helpers from `40-path.zsh`, so keep tool fi
 
 - **Prompt:** the `devglow` oh-my-zsh theme (matches the editor and terminal).
 - **Plugins:** `fzf` (fuzzy finder + key bindings), `git`, `dotenv`
-  (auto-loads `.env` files when entering a directory).
+  (auto-loads `.env` files when entering a directory), `zsh-autosuggestions` (grey suggestion from
+  history, `→` accepts it) and `zsh-syntax-highlighting` (colors the command as you type).
 - **Auto-updates:** oh-my-zsh updates itself automatically.
 - **Editor:** `nvim` locally, `vim` over SSH.
 - **History timestamps:** `yyyy-mm-dd`.
