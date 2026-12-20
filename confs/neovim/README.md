@@ -30,7 +30,7 @@ neovim/
 │   │   ├── lsp/diagnostics.lua   global diagnostic display
 │   │   └── …                     treesitter, conform, gitsigns, diffview,
 │   │                             nvim-tree, lualine, markview, which-key, …
-│   └── utilities/
+│   └── utilities/              # helpers, bun fmt/lint config lookup, bun lint runner
 ├── lang-servers/               # language-server helper assets (Java style, etc.)
 ├── JAVA_SETUP.md               # Java / jdtls setup guide
 └── lazy-lock.json              # pinned plugin versions
@@ -101,8 +101,13 @@ available mappings via **which-key**. Highlights:
   `rust_analyzer`, `jdtls` (Java — see [`JAVA_SETUP.md`](JAVA_SETUP.md))
 - **Formatters** (conform.nvim): `stylua`, `ruff`, `shfmt`, `pg_format`, `taplo`, `rustfmt`, `dart`.
   JS/TS, JSON, CSS/SCSS/Less, HTML, Vue, Svelte, Markdown/MDX and YAML are all formatted by
-  [`bun fmt`](https://bun.com/docs/format) (Bun ≥ 1.4.4), using the project's `[fmt]` in `bunfig.toml`
-  or its prettier/oxfmt config. No prettier, no LSP formatting.
+  [`bun fmt`](https://bun.com/docs/format) (Bun ≥ 1.5), using the project's own config.
+  No prettier, no LSP formatting.
+- **Linter**: [`bun lint`](https://bun.com/docs/lint) for JS/TS, Vue, Svelte and Astro, run on the buffer text
+  by `lua/utilities/bun-lint.lua`. It stays quiet in a project without a lint config.
+- **Config lookup** (`lua/utilities/bun-config.lua`): the nearest folder with a config wins. In one folder the
+  order is `.configs/` (`formatters/fmt.toml`, `linters/lint.toml`, then oxfmt/prettier or oxlint/ESLint files),
+  `[fmt]`/`[lint]` in `bunfig.toml`, then the usual root files and `package.json` keys.
 
 Plugins are managed by lazy.nvim, which bootstraps itself on first launch.
 

@@ -1,8 +1,7 @@
 -- Which formatter handles which filetype is declared per language in lua/langs/. Web and data files
--- (js/ts, json, css, html, markdown, yaml, ...) all go to `bun fmt`, defined below. It reads the
--- project's own config ([fmt] in bunfig.toml, or an existing prettier/oxfmt config), so it runs from
--- the project root. LSP formatting is never used (see ConformFormat).
-local PROJECT_ROOT_MARKERS = { { "bunfig.toml" }, { "package.json", ".git" } }
+-- (js/ts, json, css, html, markdown, yaml, ...) all go to `bun fmt`, defined below, with the project's
+-- own config as found by utilities/bun-config.lua. LSP formatting is never used (see ConformFormat).
+local bun_config = require("utilities.bun-config")
 
 local mod = {
   "stevearc/conform.nvim",
@@ -15,10 +14,12 @@ local mod = {
       formatters = {
         bun_fmt = {
           command = "bun",
-          args = { "fmt", "--no-script", "--stdin-filepath", "$FILENAME" },
+          args = function(_, ctx)
+            return bun_config.fmt(ctx.filename).args
+          end,
           stdin = true,
           cwd = function(_, ctx)
-            return vim.fs.root(ctx.filename, PROJECT_ROOT_MARKERS) or vim.fs.dirname(ctx.filename)
+            return bun_config.fmt(ctx.filename).cwd
           end,
         },
       },

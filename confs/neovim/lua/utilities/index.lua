@@ -1,13 +1,5 @@
 local module = {}
 
--- The nearest project root, from `path` upward, whose `.configs/` folder holds `file`
--- (e.g. "oxlint.config.mts"). Tools never look inside `.configs/` on their own.
-function module.dot_configs_root(path, file)
-  return vim.fs.root(path, function(name, dir)
-    return name == ".configs" and vim.uv.fs_stat(vim.fs.joinpath(dir, ".configs", file)) ~= nil
-  end)
-end
-
 -- Walk upward from `path` to find the nearest `node_modules/.bin/<bin_name>` executable
 -- (handles both package-local binaries and monorepo-hoisted binaries), falling back to `$PATH`.
 function module.find_node_bin(path, bin_name)

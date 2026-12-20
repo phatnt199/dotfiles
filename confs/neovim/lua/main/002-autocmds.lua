@@ -52,8 +52,39 @@ for _, lhs in ipairs({ "grn", "gra", "grr", "gri", "grt", "grx" }) do
   pcall(vim.keymap.del, "n", lhs)
 end
 
+require("utilities.bun-lint").setup()
+
+-- Organize imports. Where the project's formatter sorts imports, ts_ls only removes the unused ones and
+-- the formatter sorts, because ts_ls has an order of its own.
 local function organize_imports()
-  vim.lsp.buf.code_action({ context = { only = { "source.organizeImports" }, diagnostics = {} }, apply = true })
+  local buf = vim.api.nvim_get_current_buf()
+  local client = vim.lsp.get_clients({ bufnr = buf, name = "ts_ls" })[1]
+  if not client or not require("utilities.bun-config").fmt_sorts_imports(vim.api.nvim_buf_get_name(buf)) then
+    vim.lsp.buf.code_action({ context = { only = { "source.organizeImports" }, diagnostics = {} }, apply = true })
+    return
+  end
+
+  local tick = vim.api.nvim_buf_get_changedtick(buf)
+  local params = {
+    textDocument = vim.lsp.util.make_text_document_params(buf),
+    range = { start = { line = 0, character = 0 }, ["end"] = { line = 0, character = 0 } },
+    context = { only = { "source.removeUnusedImports.ts" }, diagnostics = {} },
+  }
+  client:request("textDocument/codeAction", params, function(err, actions)
+    if err then
+      vim.notify("Organize imports: " .. err.message, vim.log.levels.ERROR)
+      return
+    end
+    if not vim.api.nvim_buf_is_valid(buf) or vim.api.nvim_buf_get_changedtick(buf) ~= tick then
+      return
+    end
+    for _, action in ipairs(actions or {}) do
+      if action.edit then
+        vim.lsp.util.apply_workspace_edit(action.edit, client.offset_encoding)
+      end
+    end
+    require("conform").format({ bufnr = buf, async = true, lsp_format = "never" })
+  end, buf)
 end
 
 -- { lhs, handler, description, mode }
